@@ -2,7 +2,7 @@
 
 A small REST API that collects real estate leads from every channel (website forms, Instagram, Facebook ads, phone calls, referrals) into one place, so agents can see their leads and move them through the pipeline without losing anyone or calling them twice.
 
-**Live:** `<VERCEL_URL>` · **Stack:** Next.js 16 route handlers, TypeScript, Postgres on Supabase, Vitest
+**Live:** https://leads-api-navy.vercel.app (try `GET /api/health` with no key) · **Stack:** Next.js 16 route handlers, TypeScript, Postgres on Supabase, Vitest
 
 ## Run it locally
 
