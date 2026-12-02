@@ -88,7 +88,7 @@ Errors always look like `{ "error": { "code", "message", "details?" } }`:
 
 ## How I used AI
 
-I built this with Claude (Claude Code) as a pair programmer: it drafted most of the code, tests and this README. Things it got wrong that had to be fixed:
+I built this with Claude (Claude Code): it wrote most of the code, tests and this README. Things it got wrong that had to be fixed:
 
 - **A concurrency test that tested nothing.** The first version raced `new → contacted` against `new → closed_lost` and expected one to fail, but both orders are valid (`contacted → closed_lost` and `closed_lost → contacted` are both allowed), so both succeeded. It was rewritten to race `closed_won` against `closed_lost` from `qualified`, where the second one really must be refused.
 - **Dependencies.** It first picked Next.js 15, which `npm audit` flagged for a vulnerable PostCSS version, and Vitest 4, which crashed `npm install`. Both were moved to current versions with zero audit findings.
