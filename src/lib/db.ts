@@ -1,4 +1,5 @@
 import postgres from "postgres";
+import { databaseUrl } from "./db-url";
 import { ApiError } from "./errors";
 
 type Sql = ReturnType<typeof postgres>;
@@ -11,7 +12,7 @@ const globalForDb = globalThis as unknown as { __leadsSql?: Sql };
 export function db(): Sql {
   if (globalForDb.__leadsSql) return globalForDb.__leadsSql;
 
-  const url = process.env.DATABASE_URL;
+  const url = databaseUrl();
   if (!url) throw new ApiError(503, "not_configured", "The API is not configured yet.");
 
   globalForDb.__leadsSql = postgres(url, {

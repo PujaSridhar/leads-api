@@ -15,7 +15,7 @@ npm run dev                       # http://localhost:3000
 
 **Tests:** `npm test`. Unit tests always run. Integration tests call every route handler against a real Postgres, using the same migration as Supabase; point them at a throwaway database with `TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/leads_test npm test`. CI (GitHub Actions) runs all of them, plus a type-check and production build, on every push.
 
-**Deploy:** create a Supabase project, run the migration in its SQL editor, import this repo on Vercel, and set `DATABASE_URL` (Supabase's transaction pooler string, port 6543) and `API_KEYS` as environment variables.
+**Deploy:** create a Supabase project, run the migration in its SQL editor, import this repo on Vercel, and set `API_KEYS`. For the database, either connect the project with Supabase's Vercel integration (it sets `POSTGRES_URL`, which the app picks up) or set `DATABASE_URL` yourself to Supabase's transaction pooler string (port 6543).
 
 ## Endpoints
 
