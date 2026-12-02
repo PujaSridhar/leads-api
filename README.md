@@ -19,7 +19,7 @@ npm run dev                       # http://localhost:3000
 
 ## Endpoints
 
-Every request needs `x-api-key: <key>`. Bodies can be JSON or a plain HTML form post.
+Every `/api/leads` request needs `x-api-key: <key>`. Bodies can be JSON or a plain HTML form post.
 
 ```http
 POST /api/leads
@@ -60,6 +60,8 @@ Errors always look like `{ "error": { "code", "message", "details?" } }`:
 | 409 | `invalid_status_transition` | Status change not allowed; `details` lists the allowed next statuses |
 | 413 / 415 | `payload_too_large` / `unsupported_media_type` | Body over 64 KB, or not JSON or a form |
 | 500 | `internal_error` | Anything unexpected. Logged server-side; no SQL or stack traces reach the caller |
+
+`GET /api/health` needs no key. It returns `{"status":"ok","database":"up"}` when the API can reach its database, and a 503 otherwise, so you can tell "up" from "misconfigured" without a key.
 
 ## Decisions
 

@@ -7,7 +7,7 @@ export function GET() {
   return json({
     name: "Leads API",
     docs: "https://github.com/PujaSridhar/leads-api#readme",
-    endpoints: ["POST /api/leads", "GET /api/leads", "GET /api/leads/:id", "PATCH /api/leads/:id"],
+    endpoints: ["POST /api/leads", "GET /api/leads", "GET /api/leads/:id", "PATCH /api/leads/:id", "GET /api/health"],
     auth: "Send your API key in the x-api-key header.",
   });
 }

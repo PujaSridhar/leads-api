@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { GET as listLeads, POST as createLead } from "@/app/api/leads/route";
 import { GET as getLead, PATCH as patchLead } from "@/app/api/leads/[id]/route";
+import { GET as health } from "@/app/api/health/route";
 import { closeDb, db } from "@/lib/db";
 import { ctx, prepareDatabase, request, resetData, TEST_DB } from "./setup";
 
@@ -44,6 +45,14 @@ describe.skipIf(!TEST_DB)("Leads API (against a real Postgres)", () => {
     it("checks the key before revealing whether a lead exists", async () => {
       const res = await getLead(request("/api/leads/999", { key: null }), ctx(999));
       expect(res.status).toBe(401);
+    });
+  });
+
+  describe("GET /api/health", () => {
+    it("needs no key and reports that the database is reachable", async () => {
+      const res = await health();
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ status: "ok", database: "up" });
     });
   });
 
